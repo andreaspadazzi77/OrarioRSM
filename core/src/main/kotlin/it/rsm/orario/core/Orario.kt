@@ -28,6 +28,9 @@ data class StatoGiorno(
     val minutiPausaTotali: Int = Regole.PAUSA_MIN,
     val permessoMin: Int = 0,
     val straordinarioMin: Int = 0,
+    /** Interruzione dal lavoro (solo Smart Working): inizio e fine in minuti dalla mezzanotte. */
+    val interruzioneInizio: Int? = null,
+    val interruzioneFine: Int? = null,
     val venerdi: Boolean = false,
 ) {
     /** Minuti oltre i 15 standard (MinutiPausaPranzo). */
@@ -35,6 +38,17 @@ data class StatoGiorno(
         get() = if (pausaEstesaAttiva && modalita == Modalita.PRESENZA)
             (minutiPausaTotali - Regole.PAUSA_MIN).coerceIn(0, Regole.PAUSA_MAX - Regole.PAUSA_MIN) else 0
     val spalmatoEffettivo: Boolean get() = modalita == Modalita.PRESENZA && spalmato
+
+    /** Durata dell'interruzione in minuti: conta solo in Smart Working e se la fine è dopo l'inizio. */
+    val durataInterruzione: Int
+        get() {
+            val i = interruzioneInizio ?: return 0
+            val f = interruzioneFine ?: return 0
+            return if (modalita == Modalita.SMART_WORKING && f > i) f - i else 0
+        }
+
+    /** Lo straordinario esiste solo in Presenza. */
+    val straordinarioEffettivo: Int get() = if (modalita == Modalita.PRESENZA) straordinarioMin else 0
 }
 
 data class Risultato(
@@ -80,10 +94,11 @@ object Calcolo {
 
         val aggiornata: Int? = when {
             s.permessoMin > 0 -> norm(uscita - s.permessoMin)
-            s.straordinarioMin > 0 -> {
-                val extra = if (s.venerdi && s.straordinarioMin >= 60)
+            s.durataInterruzione > 0 -> norm(uscita + s.durataInterruzione)
+            s.straordinarioEffettivo > 0 -> {
+                val extra = if (s.venerdi && s.straordinarioEffettivo >= 60)
                     Regole.PAUSA_VENERDI_CON_STRAORD + s.eccedenzaPausa else 0
-                norm(uscita + s.straordinarioMin + extra)
+                norm(uscita + s.straordinarioEffettivo + extra)
             }
             else -> null
         }

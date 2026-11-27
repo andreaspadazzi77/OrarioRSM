@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.draw.clip
+import androidx.compose.animation.animateContentSize
+import kotlinx.coroutines.delay
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.platform.LocalContext
@@ -236,24 +238,26 @@ private fun Schermata(archivio: Archivio) {
             }
         }
 
-        // Permesso / Straordinario
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Scheda(Modifier.weight(1f).fillMaxHeight(), colore = Color(0xFFFFF0F5), raggio = 15) {
+        // Permesso / Straordinario (Presenza) o Interruzione (Smart Working)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            Scheda(Modifier.weight(1f), colore = Color(0xFFFFF0F5), raggio = 15) {
                 Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icona(R.drawable.ic_permesso, 40); Text(" Permesso", fontSize = 20.sp)
                 }
                 CampoOra(if (stato.permessoMin > 0) Calcolo.fmtDurata(stato.permessoMin) else "--:--") {
-                    scegliOra(ctx, stato.permessoMin) { aggiorna(stato.copy(permessoMin = it, straordinarioMin = 0)) }
+                    scegliOra(ctx, stato.permessoMin) {
+                        aggiorna(stato.copy(permessoMin = it, straordinarioMin = 0, interruzioneInizio = null, interruzioneFine = null))
+                    }
                 }
             }
-            if (presenza) Scheda(Modifier.weight(1f).fillMaxHeight(), colore = Color(0xFFFFF5EE), raggio = 15) {
+            if (presenza) Scheda(Modifier.weight(1f), colore = Color(0xFFFFF5EE), raggio = 15) {
                 Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icona(R.drawable.ic_straordinario, 40); Text(" Straordinario", fontSize = 20.sp)
                 }
                 CampoOra(if (stato.straordinarioMin > 0) Calcolo.fmtDurata(stato.straordinarioMin) else "--:--") {
                     scegliOra(ctx, stato.straordinarioMin) { aggiorna(stato.copy(straordinarioMin = it, permessoMin = 0)) }
                 }
-            } else Spacer(Modifier.weight(1f))
+            } else CardInterruzione(Modifier.weight(1f), stato) { aggiorna(it) }
         }
 
         // Uscita aggiornata
@@ -321,6 +325,49 @@ private fun Popup(titolo: String, testo: String, chiudi: () -> Unit) =
     AlertDialog(chiudi, title = { Text(titolo) },
         text = { Text(testo, Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = { TextButton(chiudi) { Text("OK") } })
+
+/** Interruzione (solo Smart Working): si apre verso il basso per inserire inizio e fine, poi torna a mostrare la durata. */
+@Composable
+private fun CardInterruzione(modifier: Modifier, stato: StatoGiorno, onChange: (StatoGiorno) -> Unit) {
+    val ctx = LocalContext.current
+    var aperta by remember { mutableStateOf(false) }
+    val inizio = stato.interruzioneInizio
+    val fine = stato.interruzioneFine
+    val durata = stato.durataInterruzione
+
+    // Con inizio e fine validi, dopo 5 secondi il riquadro si richiude e mostra la durata.
+    LaunchedEffect(inizio, fine, aperta) {
+        if (aperta && durata > 0) { delay(5000); aperta = false }
+    }
+
+    Scheda(modifier.animateContentSize(), colore = Color(0xFFFFF5EE), raggio = 15) {
+        Row(Modifier.fillMaxWidth().clickable { aperta = !aperta }.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icona(R.drawable.ic_interruzione, 40); Text(" Interruzione", fontSize = 20.sp)
+        }
+        if (aperta) {
+            Text("Inizio", fontSize = 14.sp, color = Color.Gray, modifier = Modifier.padding(start = 12.dp))
+            CampoOra(inizio?.let { Calcolo.fmt(it) } ?: "--:--") {
+                scegliOra(ctx, inizio ?: adesso()) { nuovo ->
+                    onChange(stato.copy(
+                        interruzioneInizio = nuovo,
+                        interruzioneFine = fine?.takeIf { it > nuovo },
+                        permessoMin = 0,
+                    ))
+                }
+            }
+            Text("Fine", fontSize = 14.sp, color = Color.Gray, modifier = Modifier.padding(start = 12.dp))
+            CampoOra(fine?.let { Calcolo.fmt(it) } ?: "--:--") {
+                scegliOra(ctx, fine ?: inizio ?: adesso()) { nuovo ->
+                    if (inizio != null && nuovo <= inizio)
+                        Toast.makeText(ctx, "La fine deve essere dopo l'inizio", Toast.LENGTH_SHORT).show()
+                    else onChange(stato.copy(interruzioneFine = nuovo, permessoMin = 0))
+                }
+            }
+        } else {
+            CampoOra(if (durata > 0) Calcolo.fmtDurata(durata) else "--:--") { aperta = true }
+        }
+    }
+}
 
 @Composable
 private fun CampoOra(testo: String, onClick: () -> Unit) =

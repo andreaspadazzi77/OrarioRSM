@@ -39,6 +39,8 @@ class Archivio(context: Context) {
         .putInt("IngressoReale", s.ingressoReale ?: -1)
         .putInt("Permesso", s.permessoMin)
         .putInt("Straordinario", s.straordinarioMin)
+        .putInt("InterruzioneInizio", s.interruzioneInizio ?: -1)
+        .putInt("InterruzioneFine", s.interruzioneFine ?: -1)
         .putInt("MinutiPausaTotali", s.minutiPausaTotali)
         .putBoolean("PausaPranzoAttiva", s.pausaEstesaAttiva)
         .putBoolean("ModalitaPresenza", s.modalita == Modalita.PRESENZA)
@@ -57,6 +59,8 @@ class Archivio(context: Context) {
             minutiPausaTotali = p.getInt("MinutiPausaTotali", 15),
             permessoMin = p.getInt("Permesso", 0),
             straordinarioMin = p.getInt("Straordinario", 0),
+            interruzioneInizio = p.getInt("InterruzioneInizio", -1).takeIf { it >= 0 },
+            interruzioneFine = p.getInt("InterruzioneFine", -1).takeIf { it >= 0 },
             venerdi = venerdi,
         )
     }

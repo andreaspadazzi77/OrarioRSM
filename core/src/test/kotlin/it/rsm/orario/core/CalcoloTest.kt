@@ -74,3 +74,33 @@ class CalcoloVenerdiNonSpalmatoTest {
         assertEquals("13:12", Calcolo.fmt(r.uscita))
     }
 }
+
+class InterruzioneTest {
+    private fun h(s: String) = Calcolo.parse(s)!!
+    private val sw = StatoGiorno(ingressoReale = h("08:00"), modalita = Modalita.SMART_WORKING)
+
+    @Test fun smartWorking_interruzione_sposta_uscita_aggiornata() {
+        val r = Calcolo.calcola(sw.copy(interruzioneInizio = h("10:30"), interruzioneFine = h("11:30")))!!
+        assertEquals("16:42", Calcolo.fmt(r.uscita))
+        assertEquals("17:42", Calcolo.fmt(r.uscitaAggiornata!!))
+    }
+
+    @Test fun interruzione_incompleta_o_incoerente_non_conta() {
+        assertNull(Calcolo.calcola(sw.copy(interruzioneInizio = h("10:30")))!!.uscitaAggiornata)
+        assertNull(Calcolo.calcola(sw.copy(interruzioneInizio = h("11:30"), interruzioneFine = h("10:30")))!!.uscitaAggiornata)
+        assertNull(Calcolo.calcola(sw.copy(interruzioneInizio = h("10:30"), interruzioneFine = h("10:30")))!!.uscitaAggiornata)
+    }
+
+    @Test fun in_presenza_l_interruzione_viene_ignorata() {
+        val r = Calcolo.calcola(sw.copy(modalita = Modalita.PRESENZA, interruzioneInizio = h("10:30"), interruzioneFine = h("11:30")))!!
+        assertNull(r.uscitaAggiornata)
+    }
+
+    @Test fun in_smartWorking_lo_straordinario_viene_ignorato() {
+        assertNull(Calcolo.calcola(sw.copy(straordinarioMin = 120))!!.uscitaAggiornata)
+    }
+
+    @Test fun durata_interruzione() {
+        assertEquals(75, sw.copy(interruzioneInizio = h("10:30"), interruzioneFine = h("11:45")).durataInterruzione)
+    }
+}

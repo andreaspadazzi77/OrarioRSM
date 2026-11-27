@@ -23,6 +23,9 @@ In Smart Working non sono disponibili spalmato, pausa pranzo estesa e straordina
 SPALMATO
 Con lo spalmato l'ingresso va dalle 06:50 alle 08:50; senza, dalle 08:00 alle 10:00. Se entri prima, l'orario viene portato all'inizio della fascia. Se entri dopo, viene mostrato il ritardo.
 
+INTERRUZIONE (SOLO SMART WORKING)
+In Smart Working, al posto dello straordinario c'è il riquadro Interruzione. Toccalo: si apre e ti chiede l'inizio e la fine dell'interruzione. Dopo 5 secondi si richiude e mostra la durata. La durata viene aggiunta all'uscita e il risultato compare in "Uscita Aggiornata". Esempio: ingresso 08:00, uscita 16:42; interruzione dalle 10:30 alle 11:30, nuova uscita 17:42. Interruzione e permesso non si usano insieme: impostarne uno azzera l'altro.
+
 PAUSA PRANZO ESTESA
 Attiva l'interruttore, scrivi i minuti totali di pausa (da 16 a 60) e premi Set: l'eccedenza oltre i 15 minuti viene aggiunta all'uscita.
 
