@@ -103,4 +103,11 @@ class InterruzioneTest {
     @Test fun durata_interruzione() {
         assertEquals(75, sw.copy(interruzioneInizio = h("10:30"), interruzioneFine = h("11:45")).durataInterruzione)
     }
+
+    @Test fun interruzione_e_permesso_insieme_in_smartWorking() {
+        val a = Calcolo.calcola(sw.copy(interruzioneInizio = h("10:00"), interruzioneFine = h("11:00"), permessoMin = 60))!!
+        assertEquals("16:42", Calcolo.fmt(a.uscitaAggiornata!!))   // +1h interruzione, -1h permesso
+        val b = Calcolo.calcola(sw.copy(interruzioneInizio = h("10:30"), interruzioneFine = h("11:30"), permessoMin = 30))!!
+        assertEquals("17:12", Calcolo.fmt(b.uscitaAggiornata!!))
+    }
 }

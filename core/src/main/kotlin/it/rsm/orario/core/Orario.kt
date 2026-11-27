@@ -92,16 +92,16 @@ object Calcolo {
         else Regole.DURATA_NORMALE + Regole.PAUSA_BASE + s.eccedenzaPausa
         val uscita = norm(ingresso + durata)
 
-        val aggiornata: Int? = when {
-            s.permessoMin > 0 -> norm(uscita - s.permessoMin)
-            s.durataInterruzione > 0 -> norm(uscita + s.durataInterruzione)
-            s.straordinarioEffettivo > 0 -> {
-                val extra = if (s.venerdi && s.straordinarioEffettivo >= 60)
-                    Regole.PAUSA_VENERDI_CON_STRAORD + s.eccedenzaPausa else 0
-                norm(uscita + s.straordinarioEffettivo + extra)
-            }
-            else -> null
-        }
+        // Interruzione (solo Smart Working) e permesso si possono combinare: l'una sposta l'uscita in avanti,
+        // l'altro la anticipa. Lo straordinario (solo Presenza) non si usa insieme al permesso.
+        val permesso = s.permessoMin
+        val interruzione = s.durataInterruzione
+        val straordinario = if (permesso > 0) 0 else s.straordinarioEffettivo
+        val extraVenerdi = if (s.venerdi && straordinario >= 60)
+            Regole.PAUSA_VENERDI_CON_STRAORD + s.eccedenzaPausa else 0
+        val aggiornata: Int? =
+            if (permesso == 0 && interruzione == 0 && straordinario == 0) null
+            else norm(uscita + interruzione + straordinario + extraVenerdi - permesso)
         return Risultato(
             ingressoMostrato = ingresso,
             ingressoCorretto = corretto,

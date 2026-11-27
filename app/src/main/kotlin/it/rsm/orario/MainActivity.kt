@@ -246,7 +246,7 @@ private fun Schermata(archivio: Archivio) {
                 }
                 CampoOra(if (stato.permessoMin > 0) Calcolo.fmtDurata(stato.permessoMin) else "--:--") {
                     scegliOra(ctx, stato.permessoMin) {
-                        aggiorna(stato.copy(permessoMin = it, straordinarioMin = 0, interruzioneInizio = null, interruzioneFine = null))
+                        aggiorna(stato.copy(permessoMin = it, straordinarioMin = 0))
                     }
                 }
             }
@@ -351,7 +351,6 @@ private fun CardInterruzione(modifier: Modifier, stato: StatoGiorno, onChange: (
                     onChange(stato.copy(
                         interruzioneInizio = nuovo,
                         interruzioneFine = fine?.takeIf { it > nuovo },
-                        permessoMin = 0,
                     ))
                 }
             }
@@ -360,7 +359,7 @@ private fun CardInterruzione(modifier: Modifier, stato: StatoGiorno, onChange: (
                 scegliOra(ctx, fine ?: inizio ?: adesso()) { nuovo ->
                     if (inizio != null && nuovo <= inizio)
                         Toast.makeText(ctx, "La fine deve essere dopo l'inizio", Toast.LENGTH_SHORT).show()
-                    else onChange(stato.copy(interruzioneFine = nuovo, permessoMin = 0))
+                    else onChange(stato.copy(interruzioneFine = nuovo))
                 }
             }
         } else {
