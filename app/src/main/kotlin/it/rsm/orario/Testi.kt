@@ -1,18 +1,15 @@
 package it.rsm.orario
 
 object Testi {
-    val NOTE = """Versione 6.0 Test
+    val NOTE = """Versione 6.1 Test
 
 Novità
-• Prima versione nativa per Android: stesse regole di calcolo dell'app precedente.
-• Le sveglie si aggiornano da sole se cambi ingresso, permesso o straordinario dopo averle aggiunte.
-• Nuovo pulsante "Azzera gli orari": cancella gli orari della giornata e le sveglie create dall'app, così puoi ripartire.
-• Il menu dei tre puntini raccoglie release, note di rilascio e guida.
+• Smart Working: al posto dello straordinario c'è il nuovo riquadro Interruzione. Inserisci inizio e fine: la durata si aggiunge all'uscita e compare in "Uscita Aggiornata".
+• In Smart Working interruzione e permesso si possono usare insieme.
 
 Correzioni
-• Venerdì: la sveglia della pausa pranzo si calcola dall'ingresso effettivo e non più da un orario fisso.
-• Venerdì con orario spalmato e ingresso anticipato: si usano sempre le durate del venerdì.
-• L'app si aggiorna sopra la versione già installata senza dover essere disinstallata."""
+• Venerdì: la sveglia della pausa pranzo si calcola dall'ingresso effettivo e viene proposta solo se inserisci permesso o straordinario; altrimenti basta la sveglia di uscita.
+• In Smart Working lo straordinario non incide più sul calcolo."""
 
     val GUIDA = """INSERIRE L'INGRESSO
 Tocca Presenza o Smart Working e scegli l'orario di ingresso: l'app calcola subito l'uscita. Puoi cambiare l'orario toccando il riquadro Ingresso.
