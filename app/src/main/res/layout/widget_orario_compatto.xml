@@ -13,7 +13,7 @@
             android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="40sp"
             android:autoSizeStepGranularity="1sp" android:singleLine="true" />
     </LinearLayout>
-    <View android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginHorizontal="12dp" android:layout_marginVertical="4dp" android:background="#1F000000" />
+    <LinearLayout android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginHorizontal="12dp" android:layout_marginVertical="4dp" android:background="#1F000000" />
     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
             <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_uscita" android:layout_marginEnd="5dp" />
