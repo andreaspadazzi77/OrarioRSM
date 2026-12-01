@@ -62,7 +62,20 @@ class WidgetOrario : AppWidgetProvider() {
             rv.setTextViewText(R.id.ingresso, r?.let { Calcolo.fmt(it.ingressoMostrato) } ?: "--:--")
             rv.setTextViewText(R.id.uscita, r?.let { Calcolo.fmt(it.uscitaAggiornata ?: it.uscita) } ?: "--:--")
 
-            if (!compatto) {
+            fun sveglia(rif: Int?) = rif?.let { Calcolo.fmt(it - Regole.MINUTI_SVEGLIA_ANTICIPO) }
+            val su = sveglia(archivio.svegliaUscita)
+            val sp = sveglia(archivio.svegliaPausa)
+            val perm = stato.permessoMin.takeIf { it > 0 }
+            val str = if (perm == null) stato.straordinarioEffettivo.takeIf { it > 0 } else null
+            val intr = stato.durataInterruzione.takeIf { it > 0 }
+
+            if (compatto) {
+                fun vis(vid: Int, on: Boolean) = rv.setViewVisibility(vid, if (on) View.VISIBLE else View.GONE)
+                vis(R.id.i_sveglia, su != null || sp != null)
+                vis(R.id.i_permesso, perm != null)
+                vis(R.id.i_straordinario, str != null)
+                vis(R.id.i_interruzione, intr != null)
+            } else {
                 rv.setTextViewText(R.id.titolo,
                     "Orario RSM · " + oggi.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.ITALY)))
                 rv.setTextViewText(R.id.modalita, if (stato.modalita == Modalita.PRESENZA) "Presenza" else "Smart working")
@@ -74,23 +87,18 @@ class WidgetOrario : AppWidgetProvider() {
                 rv.setViewVisibility(R.id.nota, if (nota != null) View.VISIBLE else View.GONE)
                 if (nota != null) rv.setTextViewText(R.id.nota, nota)
 
-                fun chip(vid: Int, testo: String?) {
-                    rv.setViewVisibility(vid, if (testo != null) View.VISIBLE else View.GONE)
-                    if (testo != null) rv.setTextViewText(vid, testo)
+                fun chip(box: Int, txt: Int, testo: String?) {
+                    rv.setViewVisibility(box, if (testo != null) View.VISIBLE else View.GONE)
+                    if (testo != null) rv.setTextViewText(txt, testo)
                 }
-                fun sveglia(rif: Int?) = rif?.let { Calcolo.fmt(it - Regole.MINUTI_SVEGLIA_ANTICIPO) }
-                val su = sveglia(archivio.svegliaUscita)
-                val sp = sveglia(archivio.svegliaPausa)
-                chip(R.id.c_sveglia_uscita, su?.let { "Sveglia uscita $it" })
-                chip(R.id.c_sveglia_pausa, sp?.let { "Sveglia pausa $it" })
+                val sv = if (corto) "" else "Sveglia "
+                chip(R.id.c_sveglia_uscita, R.id.t_sveglia_uscita, su?.let { "${sv}uscita $it".replaceFirstChar { c -> c.uppercase() } })
+                chip(R.id.c_sveglia_pausa, R.id.t_sveglia_pausa, sp?.let { "${sv}pausa $it".replaceFirstChar { c -> c.uppercase() } })
                 rv.setViewVisibility(R.id.riga_sveglie, if (su != null || sp != null) View.VISIBLE else View.GONE)
 
-                val perm = stato.permessoMin.takeIf { it > 0 }
-                val str = if (perm == null) stato.straordinarioEffettivo.takeIf { it > 0 } else null
-                val intr = stato.durataInterruzione.takeIf { it > 0 }
-                chip(R.id.c_permesso, perm?.let { "Permesso ${Calcolo.fmtOre(it)}" })
-                chip(R.id.c_straordinario, str?.let { (if (corto) "Straord. " else "Straordinario ") + Calcolo.fmtOre(it) })
-                chip(R.id.c_interruzione, intr?.let { (if (corto) "Interr. " else "Interruzione ") + Calcolo.fmtOre(it) })
+                chip(R.id.c_permesso, R.id.t_permesso, perm?.let { "Permesso ${Calcolo.fmtOre(it)}" })
+                chip(R.id.c_straordinario, R.id.t_straordinario, str?.let { (if (corto) "Straord. " else "Straordinario ") + Calcolo.fmtOre(it) })
+                chip(R.id.c_interruzione, R.id.t_interruzione, intr?.let { (if (corto) "Interr. " else "Interruzione ") + Calcolo.fmtOre(it) })
                 rv.setViewVisibility(R.id.riga_extra, if (perm != null || str != null || intr != null) View.VISIBLE else View.GONE)
             }
 

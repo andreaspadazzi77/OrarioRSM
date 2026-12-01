@@ -1,59 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_sfondo_bianco">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-        <TextView android:id="@+id/titolo" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:singleLine="true" android:ellipsize="end"
-            android:textSize="12sp" android:textColor="#444444" />
+    android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="12dp"
+    android:background="@drawable/widget_sfondo_bianco">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/titolo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#555555" />
         <TextView android:id="@+id/modalita" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textSize="12sp" android:textStyle="bold" android:textColor="#3F5EE8" />
+            android:background="@drawable/widget_pill" android:paddingHorizontal="10dp" android:paddingVertical="2dp"
+            android:textSize="11sp" android:textStyle="bold" android:textColor="#3F5EE8" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:orientation="horizontal" android:layout_marginTop="4dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Ingresso" android:textSize="11sp" android:textColor="#111111" />
-            <TextView android:id="@+id/ingresso" android:layout_width="match_parent" android:layout_height="0dp"
-                android:layout_weight="1" android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#111111"
-                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="44sp"
-                android:autoSizeStepGranularity="1sp" android:singleLine="true" />
+        android:orientation="horizontal" android:layout_marginTop="6dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_entrata" android:layout_marginEnd="5dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ingresso" android:textSize="12sp" android:textColor="#333333" />
         </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Uscita" android:textSize="11sp" android:textColor="#3F5EE8" />
-            <TextView android:id="@+id/uscita" android:layout_width="match_parent" android:layout_height="0dp"
-                android:layout_weight="1" android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#3F5EE8"
-                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="44sp"
-                android:autoSizeStepGranularity="1sp" android:singleLine="true" />
-            <TextView android:id="@+id/nota" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="11sp" android:textColor="#555555" android:visibility="gone" />
+        <TextView android:id="@+id/ingresso" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#161616"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="44sp"
+            android:autoSizeStepGranularity="1sp" android:singleLine="true" />
+    </LinearLayout>
+    <View android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginHorizontal="12dp" android:layout_marginVertical="4dp" android:background="#1F000000" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_uscita" android:layout_marginEnd="5dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Uscita" android:textSize="12sp" android:textColor="#3F5EE8" />
         </LinearLayout>
+        <TextView android:id="@+id/uscita" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#3F5EE8"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="44sp"
+            android:autoSizeStepGranularity="1sp" android:singleLine="true" />
+        <TextView android:id="@+id/nota" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="11sp" android:textColor="#555555" android:visibility="gone" />
+    </LinearLayout>
     </LinearLayout>
     <LinearLayout android:id="@+id/riga_sveglie" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="6dp" android:visibility="gone">
-            <TextView android:id="@+id/c_sveglia_uscita" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/widget_chip_verde"
-                android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:singleLine="true"
-                android:ellipsize="end" android:textSize="11sp" android:textColor="#14532D" android:visibility="gone" />
-            <TextView android:id="@+id/c_sveglia_pausa" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/widget_chip_verde"
-                android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:singleLine="true"
-                android:ellipsize="end" android:textSize="11sp" android:textColor="#14532D" android:visibility="gone" />
+        android:orientation="horizontal" android:layout_marginTop="8dp" android:visibility="gone">
+        <LinearLayout android:id="@+id/c_sveglia_uscita" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_chip_verde" android:paddingStart="7dp" android:paddingEnd="10dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_sveglia" android:layout_marginEnd="4dp" />
+            <TextView android:id="@+id/t_sveglia_uscita" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#14532D" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c_sveglia_pausa" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_chip_verde" android:paddingStart="7dp" android:paddingEnd="10dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_sveglia" android:layout_marginEnd="4dp" />
+            <TextView android:id="@+id/t_sveglia_pausa" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#14532D" />
+        </LinearLayout>
     </LinearLayout>
     <LinearLayout android:id="@+id/riga_extra" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:layout_marginTop="4dp" android:visibility="gone">
-            <TextView android:id="@+id/c_permesso" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/widget_chip_arancio"
-                android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:singleLine="true"
-                android:ellipsize="end" android:textSize="11sp" android:textColor="#7C3A0C" android:visibility="gone" />
-            <TextView android:id="@+id/c_straordinario" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/widget_chip_giallo"
-                android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:singleLine="true"
-                android:ellipsize="end" android:textSize="11sp" android:textColor="#6B4A00" android:visibility="gone" />
-            <TextView android:id="@+id/c_interruzione" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:layout_marginEnd="4dp" android:background="@drawable/widget_chip_rosa"
-                android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:singleLine="true"
-                android:ellipsize="end" android:textSize="11sp" android:textColor="#7A3414" android:visibility="gone" />
+        <LinearLayout android:id="@+id/c_permesso" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_chip_arancio" android:paddingStart="7dp" android:paddingEnd="10dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_permesso" android:layout_marginEnd="4dp" />
+            <TextView android:id="@+id/t_permesso" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#7C3A0C" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c_straordinario" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_chip_giallo" android:paddingStart="7dp" android:paddingEnd="10dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_straordinario" android:layout_marginEnd="4dp" />
+            <TextView android:id="@+id/t_straordinario" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#6B4A00" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/c_interruzione" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginEnd="6dp"
+            android:background="@drawable/widget_chip_rosa" android:paddingStart="7dp" android:paddingEnd="10dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp" android:visibility="gone">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_interruzione" android:layout_marginEnd="4dp" />
+            <TextView android:id="@+id/t_interruzione" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#7A3414" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
