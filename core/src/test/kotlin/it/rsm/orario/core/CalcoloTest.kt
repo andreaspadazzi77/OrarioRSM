@@ -111,3 +111,12 @@ class InterruzioneTest {
         assertEquals("17:12", Calcolo.fmt(b.uscitaAggiornata!!))
     }
 }
+
+class FormatoOreTest {
+    @kotlin.test.Test
+    fun durateSenzaZeroIniziale() {
+        kotlin.test.assertEquals("1:00", Calcolo.fmtOre(60))
+        kotlin.test.assertEquals("0:30", Calcolo.fmtOre(30))
+        kotlin.test.assertEquals("1:15", Calcolo.fmtOre(75))
+    }
+}

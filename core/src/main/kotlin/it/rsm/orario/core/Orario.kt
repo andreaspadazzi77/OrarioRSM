@@ -71,6 +71,9 @@ object Calcolo {
 
     fun fmt(min: Int): String { val m = norm(min); return "%02d:%02d".format(m / 60, m % 60) }
 
+    /** Durata come ore:minuti senza zero iniziale sulle ore (es. 1:00, 0:30). */
+    fun fmtOre(min: Int): String = "%d:%02d".format(min / 60, min % 60)
+
     fun fmtDurata(min: Int): String = "%02d:%02d".format(min / 60, min % 60)
 
     fun parse(testo: String): Int? {

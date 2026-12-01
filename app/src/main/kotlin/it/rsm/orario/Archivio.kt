@@ -9,6 +9,7 @@ import java.util.Locale
 
 /** Persistenza (equivalente di TinyDB): lo stato del giorno è ripristinato solo se la data coincide. */
 class Archivio(context: Context) {
+    private val ctx = context.applicationContext
     private val p = context.getSharedPreferences("orario_rsm", Context.MODE_PRIVATE)
     private fun oggi() = SimpleDateFormat("dd/MM/yyyy", Locale.ITALY).format(Date())
 
@@ -24,7 +25,7 @@ class Archivio(context: Context) {
     private fun leggiSveglia(chiave: String): Int? =
         if (p.getString("DataSveglie", "") == oggi()) p.getInt(chiave, -1).takeIf { it >= 0 } else null
     private fun scriviSveglia(chiave: String, v: Int?) = p.edit()
-        .putString("DataSveglie", oggi()).putInt(chiave, v ?: -1).apply()
+        .putString("DataSveglie", oggi()).putInt(chiave, v ?: -1).apply().also { WidgetOrario.aggiornaTutti(ctx) }
 
     var svegliaUscita: Int?
         get() = leggiSveglia("SvegliaUscita")
@@ -45,7 +46,7 @@ class Archivio(context: Context) {
         .putBoolean("PausaPranzoAttiva", s.pausaEstesaAttiva)
         .putBoolean("ModalitaPresenza", s.modalita == Modalita.PRESENZA)
         .putBoolean("Spalmato", s.spalmato)
-        .apply()
+        .apply().also { WidgetOrario.aggiornaTutti(ctx) }
 
     fun carica(venerdi: Boolean): StatoGiorno {
         val vuoto = StatoGiorno(spalmato = spalmato, venerdi = venerdi)

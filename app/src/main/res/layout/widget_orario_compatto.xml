@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="10dp" android:background="@drawable/widget_sfondo_bianco">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Ingresso" android:textSize="11sp" android:textColor="#111111" />
+        <TextView android:id="@+id/ingresso" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#111111"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="40sp"
+            android:autoSizeStepGranularity="1sp" android:singleLine="true" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Uscita" android:textSize="11sp" android:textColor="#3F5EE8" />
+        <TextView android:id="@+id/uscita" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:gravity="center_vertical|start" android:textStyle="bold" android:textColor="#3F5EE8"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="40sp"
+            android:autoSizeStepGranularity="1sp" android:singleLine="true" />
+    </LinearLayout>
+</LinearLayout>
