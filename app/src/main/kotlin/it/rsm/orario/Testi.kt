@@ -4,7 +4,7 @@ object Testi {
     val NOTE = """Versione 6.2 Test
 
 Novità
-• Widget per la schermata Home: mostra ingresso e uscita, le sveglie impostate e, se ci sono, permesso, straordinario e interruzione. Lo sfondo può essere bianco o semitrasparente (più leggibile di prima) (si sceglie quando lo aggiungi; tieni premuto sul widget per cambiarlo). Si può ridimensionare: se lo riduci in altezza mostra solo ingresso e uscita. Toccalo per aprire l'app.
+• Widget per la schermata Home: mostra ingresso e uscita, le sveglie impostate e, se ci sono, permesso, straordinario e interruzione. Lo sfondo può essere bianco o semitrasparente (si sceglie quando lo aggiungi; tieni premuto sul widget per cambiarlo). Si può ridimensionare: se lo riduci in altezza mostra solo ingresso e uscita. Toccalo per aprire l'app.
 
 Versione 6.1 Test
 
