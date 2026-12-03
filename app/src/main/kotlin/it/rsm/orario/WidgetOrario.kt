@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.Configuration
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
@@ -43,8 +44,14 @@ class WidgetOrario : AppWidgetProvider() {
 
         fun aggiorna(context: Context, m: AppWidgetManager, id: Int) {
             val opts = m.getAppWidgetOptions(id)
-            val larghezza = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
-            val altezza = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+            // Android dà due misure: MIN_WIDTH e MAX_HEIGHT valgono col telefono in verticale,
+            // MAX_WIDTH e MIN_HEIGHT in orizzontale. Va usata la coppia dell'orientamento attuale.
+            val orizzontale = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+            fun misura(chiave: String, predefinita: Int) = opts.getInt(chiave, 0).takeIf { it > 0 } ?: predefinita
+            val larghezza = if (orizzontale) misura(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 250)
+                else misura(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
+            val altezza = if (orizzontale) misura(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
+                else misura(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
             val corto = larghezza < 250
 
             val oggi = LocalDate.now()
