@@ -62,9 +62,8 @@ class WidgetOrario : AppWidgetProvider() {
 
             // Caratteri sempre della stessa dimensione: se il widget è troppo basso per mostrare
             // tutto il contenuto del formato esteso, si passa al formato compatto (solo orari).
-            val haNota = r?.uscitaAggiornata != null || r == null
-            val necessaria = 104 + (if (su != null || sp != null) 30 else 0) +
-                (if (perm != null || str != null || intr != null) 26 else 0) + (if (haNota) 14 else 0)
+            val necessaria = 96 + (if (su != null || sp != null) 26 else 0) +
+                (if (perm != null || str != null || intr != null) 23 else 0)
             val compatto = altezza < necessaria
 
             val rv = RemoteViews(context.packageName, if (compatto) R.layout.widget_orario_compatto else R.layout.widget_orario)
@@ -76,12 +75,7 @@ class WidgetOrario : AppWidgetProvider() {
 
             if (compatto) {
                 fun vis(vid: Int, on: Boolean) = rv.setViewVisibility(vid, if (on) View.VISIBLE else View.GONE)
-                val haSv = su != null || sp != null
-                val haEx = perm != null || str != null || intr != null
-                // Due righe: sveglie (pausa e uscita affiancate), poi permesso/straordinario/interruzione.
-                vis(R.id.col_badge, haSv || haEx)
-                vis(R.id.r_sv, haSv)
-                vis(R.id.r_ex, haEx)
+                // Le due righe occupano sempre il loro posto (allineate a etichette e orari). Due righe: sveglie (pausa e uscita affiancate), poi permesso/straordinario/interruzione.
                 vis(R.id.b_pausa, sp != null)
                 vis(R.id.b_uscita, su != null)
                 val stretto = larghezza < 300
@@ -96,11 +90,7 @@ class WidgetOrario : AppWidgetProvider() {
                 rv.setTextViewText(R.id.titolo,
                     "Orario RSM · " + oggi.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.ITALY)))
                 rv.setTextViewText(R.id.modalita, if (stato.modalita == Modalita.PRESENZA) "Presenza" else "Smart working")
-                val nota = when {
-                    r == null -> "Nessun orario inserito"
-                    r.uscitaAggiornata != null -> "Prevista " + Calcolo.fmt(r.uscita)
-                    else -> null
-                }
+                val nota = r?.let { x -> x.uscitaAggiornata?.let { "Prevista " + Calcolo.fmt(x.uscita) } }
                 rv.setViewVisibility(R.id.nota, if (nota != null) View.VISIBLE else View.GONE)
                 if (nota != null) rv.setTextViewText(R.id.nota, nota)
 
