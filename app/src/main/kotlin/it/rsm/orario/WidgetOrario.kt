@@ -76,10 +76,22 @@ class WidgetOrario : AppWidgetProvider() {
 
             if (compatto) {
                 fun vis(vid: Int, on: Boolean) = rv.setViewVisibility(vid, if (on) View.VISIBLE else View.GONE)
-                vis(R.id.i_sveglia, su != null || sp != null)
-                vis(R.id.i_permesso, perm != null)
-                vis(R.id.i_straordinario, str != null)
-                vis(R.id.i_interruzione, intr != null)
+                val haSv = su != null || sp != null
+                val haEx = perm != null || str != null || intr != null
+                // Due righe: sveglie (pausa e uscita affiancate), poi permesso/straordinario/interruzione.
+                vis(R.id.col_badge, haSv || haEx)
+                vis(R.id.r_sv, haSv)
+                vis(R.id.r_ex, haEx)
+                vis(R.id.b_pausa, sp != null)
+                vis(R.id.b_uscita, su != null)
+                val stretto = larghezza < 300
+                fun badge(vid: Int, iniziale: String, durata: Int?) {
+                    vis(vid, durata != null)
+                    if (durata != null) rv.setTextViewText(vid, if (stretto) iniziale else "$iniziale ${Calcolo.fmtOre(durata)}")
+                }
+                badge(R.id.t_b_perm, "P", perm)
+                badge(R.id.t_b_str, "S", str)
+                badge(R.id.t_b_int, "I", intr)
             } else {
                 rv.setTextViewText(R.id.titolo,
                     "Orario RSM · " + oggi.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.ITALY)))

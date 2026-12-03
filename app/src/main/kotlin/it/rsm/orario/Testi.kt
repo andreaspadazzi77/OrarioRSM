@@ -4,7 +4,7 @@ object Testi {
     val NOTE = """Versione 6.2 Test
 
 Novità
-• Widget per la schermata Home: mostra ingresso e uscita, le sveglie impostate e, se ci sono, permesso, straordinario e interruzione. Lo sfondo può essere bianco o semitrasparente (si sceglie quando lo aggiungi; tieni premuto sul widget per cambiarlo). Si può ridimensionare: se lo riduci in altezza mostra solo ingresso e uscita. Toccalo per aprire l'app.
+• Widget per la schermata Home: mostra ingresso e uscita, le sveglie impostate e, se ci sono, permesso, straordinario e interruzione. Lo sfondo può essere bianco o semitrasparente (si sceglie quando lo aggiungi; tieni premuto sul widget per cambiarlo). Si può ridimensionare: se lo riduci in altezza mostra ingresso e uscita con due righe di sigle: le sveglie (P pranzo, U uscita) e permesso, straordinario, interruzione (P, S, I con la durata). Toccalo per aprire l'app.
 
 Versione 6.1 Test
 
@@ -29,7 +29,7 @@ INTERRUZIONE (SOLO SMART WORKING)
 In Smart Working, al posto dello straordinario c'è il riquadro Interruzione. Toccalo: si apre e ti chiede l'inizio e la fine dell'interruzione. Dopo 5 secondi si richiude e mostra la durata. La durata viene aggiunta all'uscita e il risultato compare in "Uscita Aggiornata". Esempio: ingresso 08:00, uscita 16:42; interruzione dalle 10:30 alle 11:30, nuova uscita 17:42. Interruzione e permesso si possono usare insieme: l'interruzione sposta l'uscita in avanti, il permesso la anticipa.
 
 WIDGET
-Tieni premuto sulla Home, scegli Widget e poi Orario RSM. Scegli lo sfondo (bianco o semitrasparente). Per ridimensionarlo, tienilo premuto e trascina i bordi. Il widget si aggiorna da solo quando cambi gli orari nell'app.
+Tieni premuto sulla Home, scegli Widget e poi Orario RSM. Scegli lo sfondo (bianco o semitrasparente). Per ridimensionarlo, tienilo premuto e trascina i bordi: i caratteri restano sempre della stessa dimensione; in formato basso le etichette diventano sigle (sveglie: P pranzo, U uscita; poi P permesso, S straordinario, I interruzione, ciascuna con la durata). Il widget si aggiorna da solo quando cambi gli orari nell'app.
 
 PAUSA PRANZO ESTESA
 Attiva l'interruttore, scrivi i minuti totali di pausa (da 16 a 60) e premi Set: l'eccedenza oltre i 15 minuti viene aggiunta all'uscita.
