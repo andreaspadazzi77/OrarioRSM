@@ -62,7 +62,7 @@ class WidgetOrario : AppWidgetProvider() {
 
             // Caratteri sempre della stessa dimensione: se il widget è troppo basso per mostrare
             // tutto il contenuto del formato esteso, si passa al formato compatto (solo orari).
-            val necessaria = 96 + (if (su != null || sp != null) 26 else 0) +
+            val necessaria = 76 + (if (su != null || sp != null) 26 else 0) +
                 (if (perm != null || str != null || intr != null) 23 else 0)
             val compatto = altezza < necessaria
 
@@ -87,9 +87,6 @@ class WidgetOrario : AppWidgetProvider() {
                 badge(R.id.t_b_str, "S", str)
                 badge(R.id.t_b_int, "I", intr)
             } else {
-                rv.setTextViewText(R.id.titolo,
-                    "Orario RSM · " + oggi.format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.ITALY)))
-                rv.setTextViewText(R.id.modalita, if (stato.modalita == Modalita.PRESENZA) "Presenza" else "Smart working")
                 val nota = r?.let { x -> x.uscitaAggiornata?.let { "Prevista " + Calcolo.fmt(x.uscita) } }
                 rv.setViewVisibility(R.id.nota, if (nota != null) View.VISIBLE else View.GONE)
                 if (nota != null) rv.setTextViewText(R.id.nota, nota)
