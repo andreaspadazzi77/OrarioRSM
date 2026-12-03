@@ -45,8 +45,6 @@ class WidgetOrario : AppWidgetProvider() {
             val opts = m.getAppWidgetOptions(id)
             val larghezza = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250)
             val altezza = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110)
-            // Troppo basso per le etichette: solo ingresso e uscita.
-            val compatto = altezza < 100
             val corto = larghezza < 250
 
             val oggi = LocalDate.now()
@@ -55,19 +53,26 @@ class WidgetOrario : AppWidgetProvider() {
             val stato = archivio.carica(venerdi)
             val r = Calcolo.calcola(stato)
 
-            val rv = RemoteViews(context.packageName, if (compatto) R.layout.widget_orario_compatto else R.layout.widget_orario)
-            rv.setInt(R.id.root, "setBackgroundResource",
-                if (sfondo(context, id) == TRASPARENTE) R.drawable.widget_sfondo_trasp else R.drawable.widget_sfondo_bianco)
-
-            rv.setTextViewText(R.id.ingresso, r?.let { Calcolo.fmt(it.ingressoMostrato) } ?: "--:--")
-            rv.setTextViewText(R.id.uscita, r?.let { Calcolo.fmt(it.uscitaAggiornata ?: it.uscita) } ?: "--:--")
-
             fun sveglia(rif: Int?) = rif?.let { Calcolo.fmt(it - Regole.MINUTI_SVEGLIA_ANTICIPO) }
             val su = sveglia(archivio.svegliaUscita)
             val sp = sveglia(archivio.svegliaPausa)
             val perm = stato.permessoMin.takeIf { it > 0 }
             val str = if (perm == null) stato.straordinarioEffettivo.takeIf { it > 0 } else null
             val intr = stato.durataInterruzione.takeIf { it > 0 }
+
+            // Caratteri sempre della stessa dimensione: se il widget è troppo basso per mostrare
+            // tutto il contenuto del formato esteso, si passa al formato compatto (solo orari).
+            val haNota = r?.uscitaAggiornata != null || r == null
+            val necessaria = 104 + (if (su != null || sp != null) 30 else 0) +
+                (if (perm != null || str != null || intr != null) 26 else 0) + (if (haNota) 14 else 0)
+            val compatto = altezza < necessaria
+
+            val rv = RemoteViews(context.packageName, if (compatto) R.layout.widget_orario_compatto else R.layout.widget_orario)
+            rv.setInt(R.id.root, "setBackgroundResource",
+                if (sfondo(context, id) == TRASPARENTE) R.drawable.widget_sfondo_trasp else R.drawable.widget_sfondo_bianco)
+
+            rv.setTextViewText(R.id.ingresso, r?.let { Calcolo.fmt(it.ingressoMostrato) } ?: "--:--")
+            rv.setTextViewText(R.id.uscita, r?.let { Calcolo.fmt(it.uscitaAggiornata ?: it.uscita) } ?: "--:--")
 
             if (compatto) {
                 fun vis(vid: Int, on: Boolean) = rv.setViewVisibility(vid, if (on) View.VISIBLE else View.GONE)
